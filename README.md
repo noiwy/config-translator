@@ -52,3 +52,93 @@
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
+```
+
+Запуск транслятора через скрипт `run.bat`:
+
+```powershell
+.\run.bat -i examples\game_balance.conf -o result.yaml
+```
+
+Запуск модульных и CLI-тестов:
+
+```powershell
+pytest -v
+```
+
+## 4. Примеры использования
+
+В папке `examples/` находятся три конфигурации из разных предметных
+областей:
+
+1. `examples/game_balance.conf` — параметры баланса персонажей ролевой
+   игры.
+2. `examples/climate_sensors.conf` — калибровка и пороговые значения
+   датчиков климата.
+3. `examples/finance_model.conf` — коэффициенты и доли активов
+   инвестиционной модели.
+
+Пример запуска на конфигурации финансовой модели:
+
+```powershell
+.\run.bat -i examples\finance_model.conf -o finance.yaml
+```
+
+Входной файл (`examples/finance_model.conf`):
+
+```text
+=begin
+Коэффициенты риска, комиссии и целевые доли активов
+для двух инвестиционных стратегий.
+=cut
+
+let taxRate = 0.13
+let brokerFee = 0.003
+
+$[
+    taxes: $[
+        income: #(taxRate),
+        dividends: #(taxRate),
+    ],
+    conservative: $[
+        fee: #(brokerFee),
+        expectedReturn: 0.085,
+        weights: $[
+            bonds: 0.7,
+            stocks: 0.2,
+            cash: 0.1,
+        ],
+    ],
+    aggressive: $[
+        fee: #(brokerFee),
+        expectedReturn: 0.165,
+        weights: $[
+            bonds: 0.15,
+            stocks: 0.8,
+            cash: 0.05,
+        ],
+    ],
+]
+```
+
+Результат (`finance.yaml`):
+
+```yaml
+taxes:
+  income: 0.13
+  dividends: 0.13
+conservative:
+  fee: 0.003
+  expectedReturn: 0.085
+  weights:
+    bonds: 0.7
+    stocks: 0.2
+    cash: 0.1
+aggressive:
+  fee: 0.003
+  expectedReturn: 0.165
+  weights:
+    bonds: 0.15
+    stocks: 0.8
+    cash: 0.05
+```
