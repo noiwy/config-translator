@@ -56,7 +56,7 @@ class ConfigTransformer(Transformer):
 
     def dict_obj(self, items):
         """Собирает словарь из списка пар."""
-        return dict(items)
+        return dict(item for item in items if item is not None)
 
     def const_decl(self, items):
         """Сохраняет объявленную константу."""
