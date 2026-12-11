@@ -1,7 +1,8 @@
 """Парсер и вычислитель учебного конфигурационного языка."""
 
 import copy
-from lark import Lark, Transformer, UnexpectedInput, VisitError
+from lark import Lark, Transformer
+from lark.exceptions import UnexpectedInput, VisitError
 
 GRAMMAR = r"""
 start: const_decl* value
